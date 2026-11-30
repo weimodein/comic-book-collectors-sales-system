@@ -4,10 +4,10 @@ A point-of-sale web app for a comic book store. Staff log in, a clerk takes an o
 
 **Roles**
 
-| Role | Can do | Cannot do |
-|---|---|---|
+| Role      | Can do                                                                                           | Cannot do                            |
+| --------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ |
 | **Admin** | Manage products, prices, restocking, clerk accounts and sales records. View products and queues. | Create orders or process/claim them. |
-| **Clerk** | Create orders, process the next order, claim the next ready order. View products and queues. | Manage products, accounts or sales. |
+| **Clerk** | Create orders, process the next order, claim the next ready order. View products and queues.     | Manage products, accounts or sales.  |
 
 ## Setup
 
@@ -47,15 +47,15 @@ Each node holds a value and a `next` pointer. The queue keeps a `head` and a `ta
 
 **Why a linked list?** Enqueue and dequeue each touch only one end, so both are O(1) with no shifting. An array-backed queue using `Array.shift()` is O(n) because every element moves down one slot. A linked list also has no fixed capacity.
 
-| Operation | What it does | Time | Space |
-|---|---|---|---|
-| `enqueue(value)` | Attach a node after `tail` | O(1) | O(1) |
-| `dequeue()` | Detach the `head` node and return its value | O(1) | O(1) |
-| `peek()` | Read the head value without removing it | O(1) | O(1) |
-| `isEmpty()` | `size === 0` | O(1) | O(1) |
-| `size()` | Return the counter | O(1) | O(1) |
-| `traverse(fn)` / `toArray()` | Walk head to tail | O(n) | O(1) / O(n) |
-| `Queue.from(iterable)` | Enqueue each item in order | O(n) | O(n) |
+| Operation                    | What it does                                | Time | Space       |
+| ---------------------------- | ------------------------------------------- | ---- | ----------- |
+| `enqueue(value)`             | Attach a node after `tail`                  | O(1) | O(1)        |
+| `dequeue()`                  | Detach the `head` node and return its value | O(1) | O(1)        |
+| `peek()`                     | Read the head value without removing it     | O(1) | O(1)        |
+| `isEmpty()`                  | `size === 0`                                | O(1) | O(1)        |
+| `size()`                     | Return the counter                          | O(1) | O(1)        |
+| `traverse(fn)` / `toArray()` | Walk head to tail                           | O(n) | O(1) / O(n) |
+| `Queue.from(iterable)`       | Enqueue each item in order                  | O(n) | O(n)        |
 
 **Two independent queues.** [queueManager.js](server/src/queues/queueManager.js) owns two separate `Queue` instances:
 
@@ -69,7 +69,6 @@ Each node holds a value and a `next` pointer. The queue keeps a `head` and a `ta
 ## Project structure
 
 ```
-├── specs/                     milestone specs M0–M8
 ├── server/
 │   ├── src/
 │   │   ├── index.js           boot: db → rebuild queues → listen
@@ -89,21 +88,21 @@ Each node holds a value and a `next` pointer. The queue keeps a `head` and a `ta
 Base path `/api`, JSON in and out. Errors look like `{ "error": { "code": "STRING_CODE", "message": "..." } }`.
 Status codes: 400 validation, 401 not logged in, 403 wrong role, 404 not found, 409 conflict (insufficient stock, empty queue).
 
-| Method | Path | Role | Notes |
-|---|---|---|---|
-| POST | `/auth/login` | public | `{ username, password }` → `{ token, user }` |
-| GET | `/auth/me` | any | Current user |
-| GET | `/products` | any | Optional `?q=` on title or publisher |
-| GET | `/products/:id` | any | |
-| POST | `/products` | admin | Create (201) |
-| PATCH | `/products/:id` | admin | Edit details and price. Not stock. |
-| POST | `/products/:id/restock` | admin | `{ quantity }` is added to stock |
-| GET | `/users` | admin | List users |
-| POST | `/users` | admin | Create a clerk |
-| PATCH | `/users/:id` | admin | `fullName`, `password`, `active` |
-| GET | `/sales` | admin | Summary and sales. Optional `?from=&to=` (YYYY-MM-DD) |
-| POST | `/orders` | clerk | Create order → On Process (201) `{ order, position }` |
-| GET | `/orders/:id` | any | Order with items and status |
-| GET | `/queues` | any | Snapshot of both queues |
-| POST | `/queues/on-process/next` | clerk | Move the head to Claim → `{ order }` |
-| POST | `/queues/claim/next` | clerk | Claim the head → `{ order, sale }` |
+| Method | Path                      | Role   | Notes                                                 |
+| ------ | ------------------------- | ------ | ----------------------------------------------------- |
+| POST   | `/auth/login`             | public | `{ username, password }` → `{ token, user }`          |
+| GET    | `/auth/me`                | any    | Current user                                          |
+| GET    | `/products`               | any    | Optional `?q=` on title or publisher                  |
+| GET    | `/products/:id`           | any    |                                                       |
+| POST   | `/products`               | admin  | Create (201)                                          |
+| PATCH  | `/products/:id`           | admin  | Edit details and price. Not stock.                    |
+| POST   | `/products/:id/restock`   | admin  | `{ quantity }` is added to stock                      |
+| GET    | `/users`                  | admin  | List users                                            |
+| POST   | `/users`                  | admin  | Create a clerk                                        |
+| PATCH  | `/users/:id`              | admin  | `fullName`, `password`, `active`                      |
+| GET    | `/sales`                  | admin  | Summary and sales. Optional `?from=&to=` (YYYY-MM-DD) |
+| POST   | `/orders`                 | clerk  | Create order → On Process (201) `{ order, position }` |
+| GET    | `/orders/:id`             | any    | Order with items and status                           |
+| GET    | `/queues`                 | any    | Snapshot of both queues                               |
+| POST   | `/queues/on-process/next` | clerk  | Move the head to Claim → `{ order }`                  |
+| POST   | `/queues/claim/next`      | clerk  | Claim the head → `{ order, sale }`                    |
