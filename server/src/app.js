@@ -1,6 +1,9 @@
 import express from 'express';
 import cors from 'cors';
 import { authRouter } from './routes/auth.js';
+import { productsRouter } from './routes/products.js';
+import { usersRouter } from './routes/users.js';
+import { salesRouter } from './routes/sales.js';
 import { errorHandler } from './middleware/error.js';
 
 export const app = express();
@@ -13,6 +16,9 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRouter);
+app.use('/api/products', productsRouter);
+app.use('/api/users', usersRouter);
+app.use('/api/sales', salesRouter);
 
 // Must stay last so it catches errors from everything above.
 app.use(errorHandler);

@@ -11,7 +11,7 @@ export const authRouter = Router();
 authRouter.post('/login', (req, res) => {
   const { username, password } = req.body || {};
   if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
-    throw new HttpError(400, 'VALIDATION', 'Username and password are required.');
+    throw new HttpError(400, 'VALIDATION_ERROR', 'Username and password are required.');
   }
 
   const row = db.prepare('SELECT * FROM users WHERE username = ? AND active = 1').get(username);

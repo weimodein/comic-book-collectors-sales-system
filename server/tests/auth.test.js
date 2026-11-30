@@ -55,7 +55,7 @@ describe('POST /api/auth/login', () => {
   it('returns 400 when username or password is missing', async () => {
     const res = await request(app).post('/api/auth/login').send({ username: 'admin' });
     expect(res.status).toBe(400);
-    expect(res.body.error.code).toBe('VALIDATION');
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
   });
 });
 
