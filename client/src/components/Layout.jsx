@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
+import Logo from './Logo.jsx';
 
 const icon = (d) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -32,8 +33,8 @@ export default function Layout() {
   const { user, logout } = useAuth();
   return (
     <div className="app">
-      <aside className="sidebar">
-        <div className="brand">Comic Book Collectors</div>
+      <aside className="sidebar halftone">
+        <Logo />
         <nav className="nav" aria-label="Main">
           {NAV[user.role].map((item) => (
             <NavLink key={item.to} to={item.to}>

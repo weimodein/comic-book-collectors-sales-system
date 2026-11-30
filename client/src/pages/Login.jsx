@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth, homeFor } from '../auth.jsx';
+import Logo from '../components/Logo.jsx';
 
 export default function Login() {
   const { user, login } = useAuth();
@@ -27,9 +28,17 @@ export default function Login() {
 
   return (
     <div className="login-wrap">
+      <section className="login-hero halftone">
+        <Logo tagline="Staff sales desk" />
+        <div className="stack">
+          <h2 className="login-hero-title">Every order, <span>first come, first served.</span></h2>
+          <p>Ring up orders, move them through processing and pickup in arrival order, and keep stock and sales in step.</p>
+        </div>
+      </section>
+      <div className="login-side">
       <form className="card login-card stack" onSubmit={submit}>
-        <h1>Comic Book Collectors</h1>
-        <p className="muted">Staff sign in</p>
+        <h1>Sign in</h1>
+        <p className="muted">Use your staff username and password.</p>
         <div>
           <label className="label" htmlFor="username">Username</label>
           <input id="username" className="input" value={username} autoComplete="username"
@@ -43,6 +52,7 @@ export default function Login() {
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn btn-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>
+      </div>
     </div>
   );
 }
