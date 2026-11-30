@@ -89,6 +89,7 @@ p { margin: 0; }
 .stat-value { font-size: 28px; font-weight: 700; }
 .error { color: var(--danger); font-weight: 500; }
 .success { color: var(--success); font-weight: 500; }
+.error, .success { margin-bottom: 12px; }
 .muted { color: var(--muted); }
 .cover-thumb { width: 40px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); display: block; }
 .items-list { margin: 0; padding-left: 16px; }
@@ -104,3 +105,31 @@ p { margin: 0; }
   .main { margin-left: 0; padding: 20px 16px; }
   .form-grid, .stat-grid { grid-template-columns: 1fr; }
 }
+
+/* New order */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.picker { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-control); }
+.picker li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.picker li:last-child { border-bottom: none; }
+.picker-info { display: flex; flex-direction: column; flex: 1; }
+.cart-total { text-align: right; font-size: 18px; }
+
+/* Queue visualisation */
+.queue-section { margin-bottom: 32px; }
+.queue-section .page-head { margin-bottom: 12px; }
+.stat-small { font-size: 18px; line-height: 40px; }
+.queue-strip { display: flex; align-items: flex-end; overflow-x: auto; padding-bottom: 8px; }
+.queue-cell { display: flex; flex-direction: column; flex: none; }
+.queue-row { display: flex; align-items: center; }
+.queue-tag { height: 20px; font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.queue-node {
+  width: 150px; padding: 12px; display: flex; flex-direction: column; gap: 2px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+  animation: node-in 200ms ease-out;
+}
+.queue-node-front { background: var(--accent-soft); border-color: var(--accent-border); }
+.queue-arrow { color: var(--muted); margin: 0 6px; flex: none; }
+.queue-null { font-family: ui-monospace, monospace; }
+.queue-caption { margin-top: 12px; font-size: 12px; }
+@keyframes node-in { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .queue-node { animation: none; } }

@@ -6,7 +6,8 @@ import Login from './pages/Login.jsx';
 import Products from './pages/Products.jsx';
 import Users from './pages/Users.jsx';
 import Sales from './pages/Sales.jsx';
-import ComingSoon from './pages/ComingSoon.jsx';
+import NewOrder from './pages/NewOrder.jsx';
+import Queues from './pages/Queues.jsx';
 
 function Home() {
   const { user, loading } = useAuth();
@@ -24,8 +25,8 @@ export default function App() {
             <Route path="/products" element={<Products />} />
             <Route path="/users" element={<RequireRole roles={['admin']}><Users /></RequireRole>} />
             <Route path="/sales" element={<RequireRole roles={['admin']}><Sales /></RequireRole>} />
-            <Route path="/orders/new" element={<RequireRole roles={['clerk']}><ComingSoon title="New Order" /></RequireRole>} />
-            <Route path="/queues" element={<ComingSoon title="Queues" />} />
+            <Route path="/orders/new" element={<RequireRole roles={['clerk']}><NewOrder /></RequireRole>} />
+            <Route path="/queues" element={<Queues />} />
           </Route>
           <Route path="*" element={<Home />} />
         </Routes>
